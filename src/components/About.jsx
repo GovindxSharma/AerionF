@@ -9,9 +9,9 @@ const About = () => {
       <div className="max-w-7xl mx-auto text-[#1F2F5A] space-y-20">
         {/* ABOUT THE COMPANY */}
         <div className="space-y-8">
-          <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold border-l-4 border-[#72512E] pl-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold border-l-4 border-[#72512E] pl-4">
             About the Company
-          </h3>
+          </h2>
           <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8 md:p-10 space-y-5 text-base sm:text-lg leading-relaxed">
             <p>
               Aerion Medtech is a healthcare innovation company committed to
@@ -43,9 +43,9 @@ const About = () => {
 
         {/* OUR MISSION */}
         <div className="space-y-8">
-          <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold border-l-4 border-[#72512E] pl-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold border-l-4 border-[#72512E] pl-4">
             Our Mission
-          </h3>
+          </h2>
           <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8 md:p-10 space-y-5 text-base sm:text-lg leading-relaxed">
             <p>
               Our mission is simple yet powerful: to make healthcare more

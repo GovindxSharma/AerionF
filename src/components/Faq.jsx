@@ -71,8 +71,10 @@ const FAQItem = ({ question, answer }) => {
 
   return (
     <div className="faq-box border border-gray-200 rounded-lg overflow-hidden">
-      <div
-        className="faq-header flex justify-between items-center bg-[#F6F6F6] px-6 py-4 cursor-pointer"
+      <button
+        type="button"
+        aria-expanded={open}
+        className="faq-header w-full text-left flex justify-between items-center bg-[#F6F6F6] px-6 py-4 cursor-pointer"
         onClick={() => setOpen(!open)}
       >
         {/* Split question into words */}
@@ -87,10 +89,10 @@ const FAQItem = ({ question, answer }) => {
           ))}
         </span>
 
-        <span className="faq-icon text-xl font-bold text-[#72512E]">
+        <span className="faq-icon text-xl font-bold text-[#72512E] ml-4" aria-hidden="true">
           {open ? "−" : "+"}
         </span>
-      </div>
+      </button>
 
       {open && (
         <div className="faq-content px-6 py-4 text-gray-700 text-sm sm:text-base">
@@ -110,9 +112,9 @@ const FAQSection = () => {
       className="bg-white scroll-mt-20  py-16 px-4 sm:px-8 lg:px-16"
       id="faq"
     >
-      <h1 className="text-3xl sm:text-4xl font-semibold text-center text-[#1F2F5A] mb-10">
+      <h2 className="text-3xl sm:text-4xl font-semibold text-center text-[#1F2F5A] mb-10">
         Frequently Asked Questions
-      </h1>
+      </h2>
 
       <div className="space-y-4 max-w-4xl mx-auto">
         {faqsVisible.map((faq, idx) => (
@@ -126,6 +128,7 @@ const FAQSection = () => {
 
         <div className="text-center pt-6">
           <button
+            type="button"
             onClick={() => setShowMore(!showMore)}
             className="text-[#1F2F5A] border border-[#1F2F5A] px-6 py-2 rounded-full hover:bg-[#1F2F5A] hover:text-white transition-all duration-200"
           >

@@ -5,15 +5,15 @@ const Services = () => {
   return (
     <section
       id="OurServices"
-      className="bg-white py-24 px-6 sm:px-12 lg:px-24 text-[#1F2F5A] space-y-24"
+      className="bg-white scroll-mt-20 py-24 px-6 sm:px-12 lg:px-24 text-[#1F2F5A] space-y-24"
     >
       {/* FOUNDER'S NOTE */}
       <div className="flex flex-col-reverse lg:flex-row items-center gap-16">
         {/* TEXT */}
         <div className="flex-1 space-y-6">
-          <h4 className="text-3xl sm:text-4xl font-bold border-l-4 border-[#72512E] pl-4">
+          <h2 className="text-3xl sm:text-4xl font-bold border-l-4 border-[#72512E] pl-4">
             Founder’s Note
-          </h4>
+          </h2>
           <div className="space-y-5 text-lg leading-relaxed">
             <p>
               Aerion Medtech was founded with a clear purpose: to bring
@@ -61,9 +61,9 @@ const Services = () => {
 
       {/* ABOUT THE FOUNDER */}
       <div className="max-w-5xl mx-auto bg-[#f9f9f9] rounded-xl border border-gray-200 shadow-md p-6 sm:p-10 space-y-6">
-        <h4 className="text-3xl sm:text-4xl font-bold border-l-4 border-[#72512E] pl-4">
+        <h2 className="text-3xl sm:text-4xl font-bold border-l-4 border-[#72512E] pl-4">
           About the Founder
-        </h4>
+        </h2>
         <div className="space-y-5 text-lg leading-relaxed">
           <p>
             Aarya Lekhadia, the founder of Aerion Medtech and a Biomedical

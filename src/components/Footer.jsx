@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 const Footer = () => {
   const [activeModal, setActiveModal] = useState(null);
@@ -6,10 +6,19 @@ const Footer = () => {
   const openModal = (modalId) => setActiveModal(modalId);
   const closeModal = () => setActiveModal(null);
 
+  useEffect(() => {
+    if (!activeModal) return;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") closeModal();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [activeModal]);
+
   return (
     <>
       {/* Footer */}
-      <footer id="contact" className="bg-[#1F2F5A] text-white pt-20 pb-6 px-6 sm:px-8 lg:px-20">
+      <footer id="contact" className="bg-[#1F2F5A] text-white scroll-mt-20 pt-20 pb-6 px-6 sm:px-8 lg:px-20">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
           {/* Quick Links */}
           <div>
@@ -49,6 +58,8 @@ const Footer = () => {
               <li>
                 <a
                   href="https://www.linkedin.com/company/aerionmedtech/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="hover:text-[#72512E] transition duration-300"
                 >
                   LinkedIn
@@ -57,6 +68,8 @@ const Footer = () => {
               <li>
                 <a
                   href="https://www.instagram.com/aerionmedtech"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="hover:text-[#72512E] transition duration-300"
                 >
                   Instagram
@@ -65,6 +78,8 @@ const Footer = () => {
               <li>
                 <a
                   href="https://www.facebook.com/share/15wHuJBbeK"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="hover:text-[#72512E] transition duration-300"
                 >
                   Facebook
@@ -87,19 +102,21 @@ const Footer = () => {
         <div className="text-sm text-center border-t border-[#72512E]/30 pt-6">
           <p className="text-gray-300">
             © 2025 Aerion Medtech. All rights reserved. |{" "}
-            <span
+            <button
+              type="button"
               onClick={() => openModal("privacy")}
               className="cursor-pointer text-[#F5DEB3] hover:text-[#72512E] transition duration-300"
             >
               Privacy Policy
-            </span>{" "}
+            </button>{" "}
             |{" "}
-            <span
+            <button
+              type="button"
               onClick={() => openModal("terms")}
               className="cursor-pointer text-[#F5DEB3] hover:text-[#72512E] transition duration-300"
             >
               Terms of Use
-            </span>
+            </button>
           </p>
 
           {/* ✅ Credit Line */}
@@ -122,15 +139,15 @@ const Footer = () => {
         <div
           onClick={(e) => e.target.id === "modal-overlay" && closeModal()}
           id="modal-overlay"
-          className="fixed inset-0 backdrop-blur-md bg-black/10 flex items-center justify-center z-50 transition-all duration-300"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeModal === "privacy" ? "Privacy Policy" : "Terms of Use"}
+          className="fixed inset-0 backdrop-blur-md bg-black/10 flex items-center justify-center z-50 transition-all duration-300 px-4"
         >
-          <div
-            className="bg-white max-w-2xl w-full rounded-xl shadow-2xl relative p-6 sm:p-8 overflow-hidden border border-gray-200"
-            style={{
-              animation: "fadeInUp 0.3s ease-out",
-            }}
-          >
+          <div className="bg-white max-w-2xl w-full rounded-xl shadow-2xl relative p-6 sm:p-8 overflow-hidden border border-gray-200 animate-fadeInUp">
             <button
+              type="button"
+              aria-label="Close modal"
               onClick={closeModal}
               className="absolute top-3 right-3 text-gray-400 hover:text-black transition text-2xl"
             >
@@ -138,11 +155,9 @@ const Footer = () => {
             </button>
 
             <div
-              className="overflow-y-auto pr-3"
+              className="overflow-y-auto pr-3 custom-scrollbar"
               style={{
                 maxHeight: "75vh",
-                scrollbarWidth: "thin",
-                scrollbarColor: "#72512E #f0f0f0",
               }}
             >
               {activeModal === "privacy" && (
@@ -230,18 +245,6 @@ const Footer = () => {
         </div>
       )}
 
-      {/* Animation + Scrollbar Styles */}
-      <style>
-        {`
-          @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-          }
-          div::-webkit-scrollbar { width: 6px; }
-          div::-webkit-scrollbar-track { background: #f0f0f0; border-radius: 3px; }
-          div::-webkit-scrollbar-thumb { background: #72512E; border-radius: 3px; }
-        `}
-      </style>
     </>
   );
 };

@@ -104,6 +104,7 @@ export default function Navbar() {
           {links.map((link) => (
             <li key={link.name}>
               <button
+                type="button"
                 onClick={() => handleNavClick(link.id)}
                 className={`relative block px-3 py-1 rounded-lg transition duration-300 ${
                   activeSection === link.id
@@ -121,8 +122,10 @@ export default function Navbar() {
         <div className="sm:hidden relative">
           <button
             ref={buttonRef}
+            type="button"
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
             className="text-[#1F2F5A] focus:outline-none z-50 relative p-2 rounded-md hover:bg-[#ae7e4b]/20 transition"
           >
             {isOpen ? (
@@ -174,6 +177,7 @@ export default function Navbar() {
             }`}
           >
             <button
+              type="button"
               onClick={() => setIsOpen(false)}
               aria-label="Close menu"
               className="absolute top-6 right-6 p-2 rounded-full hover:bg-[#ae7e4b]/20 transition"
@@ -193,10 +197,11 @@ export default function Navbar() {
               </svg>
             </button>
 
-            <nav className="flex flex-col p-8 space-y-8 mt-20 font-semibold text-[#1F2F5A]">
+            <div className="flex flex-col p-8 space-y-8 mt-20 font-semibold text-[#1F2F5A]">
               {links.map((link) => (
                 <button
                   key={link.name}
+                  type="button"
                   onClick={() => handleNavClick(link.id)}
                   className={`text-lg px-3 py-1 rounded-lg transition duration-300 ${
                     activeSection === link.id
@@ -207,7 +212,7 @@ export default function Navbar() {
                   {link.name}
                 </button>
               ))}
-            </nav>
+            </div>
           </aside>
         </div>
       </div>

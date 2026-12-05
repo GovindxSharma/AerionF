@@ -1,24 +1,35 @@
 import React, { useState } from "react";
+import { FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
 
 const Enquiry = () => {
   const [status, setStatus] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting) return;
+    setSubmitting(true);
+    setStatus(null);
     const form = e.target;
     const formData = new FormData(form);
 
-    const response = await fetch("https://formspree.io/f/xkgbegry", {
-      method: "POST",
-      body: formData,
-      headers: { Accept: "application/json" },
-    });
+    try {
+      const response = await fetch("https://formspree.io/f/xkgbegry", {
+        method: "POST",
+        body: formData,
+        headers: { Accept: "application/json" },
+      });
 
-    if (response.ok) {
-      form.reset();
-      setStatus({ ok: true, msg: "✅ Inquiry submitted successfully!" });
-    } else {
-      setStatus({ ok: false, msg: "❌ Something went wrong. Try again later." });
+      if (response.ok) {
+        form.reset();
+        setStatus({ ok: true, msg: "✅ Inquiry submitted successfully!" });
+      } else {
+        setStatus({ ok: false, msg: "❌ Something went wrong. Try again later." });
+      }
+    } catch {
+      setStatus({ ok: false, msg: "❌ Network error. Please check your connection and try again." });
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -35,12 +46,12 @@ const Enquiry = () => {
             Let’s build something remarkable. Whether you're a hospital, partner, or innovator — we’re listening.
           </p>
           <div className="space-y-2 text-[#72512E] text-sm sm:text-base">
-            <p>
-              <i className="fas fa-envelope mr-2 text-[#1F2F5A]"></i>
+            <p className="flex items-center">
+              <FaEnvelope className="mr-2 text-[#1F2F5A]" aria-hidden="true" />
               info@aerionmedtech.com
             </p>
-            <p>
-              <i className="fas fa-map-marker-alt mr-2 text-[#1F2F5A]"></i>
+            <p className="flex items-center">
+              <FaMapMarkerAlt className="mr-2 text-[#1F2F5A]" aria-hidden="true" />
               Ahmedabad, India
             </p>
           </div>
@@ -146,17 +157,19 @@ const Enquiry = () => {
             <div className="text-right">
   <button
     type="submit"
+    disabled={submitting}
     className="relative px-6 py-3 rounded-lg font-semibold text-white
                bg-gradient-to-r from-[#72512E] to-[#A67C52] 
                shadow-lg transition-all duration-300
                transform hover:scale-110 hover:-translate-y-1 hover:shadow-2xl
+               disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:translate-y-0
                before:absolute before:top-0 before:left-[-75%] before:w-1/2 before:h-full
                before:bg-white before:opacity-10 before:blur-lg before:rotate-12 before:transition-all before:duration-700
                hover:before:translate-x-[250%] hover:before:opacity-30
                after:absolute after:inset-0 after:rounded-lg after:border-2 after:border-[#FFD580] after:opacity-0
                after:animate-pulse after:duration-1500 after:delay-300 after:ease-in-out after:hover:opacity-40"
   >
-    Submit Inquiry
+    {submitting ? "Submitting..." : "Submit Inquiry"}
   </button>
 </div>
 

@@ -11,6 +11,20 @@ export default function Hero() {
     return () => clearTimeout(timer);
   }, []);
 
+  const closeModal = () => {
+    setShowModal(false);
+    window.dispatchEvent(new Event("aboutClosed"));
+  };
+
+  useEffect(() => {
+    if (!showModal) return;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") closeModal();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [showModal]);
+
   return (
     <>
       <section
@@ -21,9 +35,9 @@ export default function Hero() {
         <div className="absolute inset-0 bg-[#1F2F5A]/80 z-0"></div>
 
         <div className="relative z-10 max-w-3xl text-center text-white">
-          <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
             Transforming Healthcare with Innovative Medical Solutions
-          </h3>
+          </h1>
 
           <span className="block text-lg sm:text-xl font-medium mb-4 text-[#ae7e4b]">
             Smarter Solutions. Safer Clinics. Stronger Outcomes.
@@ -59,6 +73,7 @@ export default function Hero() {
       {/* Discover button fixed to bottom-left of viewport */}
       {!showModal && (
         <button
+          type="button"
           onClick={() => setShowModal(true)}
           className="fixed bottom-6 left-6 bg-[#ae7e4b] text-white px-5 py-2 rounded-full shadow-lg hover:bg-[#95683d] transition z-50 max-w-[calc(100vw-4rem)] sm:max-w-xs"
         >
@@ -67,19 +82,26 @@ export default function Hero() {
       )}
 
       {showModal && (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 px-4">
+        <div
+          onClick={(e) => {
+            if (e.target === e.currentTarget) closeModal();
+          }}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="discover-modal-title"
+          className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 px-4"
+        >
           <div className="bg-white max-w-lg w-full rounded-lg shadow-lg p-6 relative animate-fadeIn">
             <button
-              onClick={() => {
-                setShowModal(false);
-                window.dispatchEvent(new Event("aboutClosed"));
-              }}
+              type="button"
+              aria-label="Close modal"
+              onClick={closeModal}
               className="absolute top-6 right-6 text-gray-500 hover:text-gray-800 text-xl"
             >
               &times;
             </button>
 
-            <h2 className="text-xl font-bold text-[#1F2F5A] mb-3">
+            <h2 id="discover-modal-title" className="text-xl font-bold text-[#1F2F5A] mb-3">
               Discover Aerion Medtech
             </h2>
             <p className="text-gray-700 leading-relaxed text-sm sm:text-base">
@@ -100,22 +122,6 @@ export default function Hero() {
           </div>
         </div>
       )}
-
-      <style jsx>{`
-        @keyframes fadeIn {
-          0% {
-            opacity: 0;
-            transform: scale(0.95);
-          }
-          100% {
-            opacity: 1;
-            transform: scale(1);
-          }
-        }
-        .animate-fadeIn {
-          animation: fadeIn 0.3s ease-out;
-        }
-      `}</style>
     </>
   );
 }
